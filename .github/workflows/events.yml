@@ -1,0 +1,12 @@
+name: events
+run-name: "ev #${{ github.event.pull_request.number }} ${{ github.event.action }} head=${{ github.event.pull_request.head.sha }} before=${{ github.event.before }}"
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: read
+jobs:
+  ev:
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
